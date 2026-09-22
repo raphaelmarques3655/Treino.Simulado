@@ -23,7 +23,7 @@ class MovimentacaoIndex extends Component
 
     public function render()
     {
-         $movimentacao = Movimentacao::where('quantidade', 'like', '%'.$this->search.'%')->get();
+         $movimentacao = Movimentacao::all();
 
         return view('livewire.movimentacao.movimentacao-index',compact('movimentacao'));
     }

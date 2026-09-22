@@ -1,9 +1,9 @@
 <?php
 
-use Dotenv\Parser\Entry;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Ramsey\Uuid\Type\Integer;
 
 return new class extends Migration
 {
@@ -14,13 +14,13 @@ return new class extends Migration
     {
         Schema::create('movimentacaos', function (Blueprint $table) {
             $table->id();
+            $table->timestamps();
             $table->integer('quantidade');
             $table->date('data_movimentacao');
-            $table->enum('tipo', ['entrada', 'saída']);
-            $table->foreignId('produto_id')->constrained();
-            $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->timestamps();
+            $table->string('tipo');
+            $table->bigInteger('produto_id');
+            $table->bigInteger('user_id');
+
         });
     }
 

@@ -9,6 +9,9 @@ class ProdutoEdit extends Component
 {
     public $nome;
     public $valor;
+    public $cor;
+    public $validade;
+    public $textura;
     public $qtd_estoque;
     public $qtd_minima;
     public $produtoId;
@@ -24,6 +27,9 @@ class ProdutoEdit extends Component
         $this->produtoId = $produto->id;
         $this->nome = $produto->nome;
         $this->valor = $produto->valor;
+        $this->cor = $produto->cor;
+        $this->validade = $produto->validade;
+        $this->textura = $produto->textura;
         $this->qtd_estoque = $produto->qtd_estoque;
         $this->qtd_minima = $produto->qtd_minima;
     }
@@ -38,6 +44,9 @@ class ProdutoEdit extends Component
 
         $produto->nome = $this->nome;
         $produto->valor = $this->valor;
+        $produto->cor = $this->cor;
+        $produto->validade = $this->validade;
+        $produto->textura = $this->textura;
         $produto->qtd_estoque = $this->qtd_estoque;
         $produto->qtd_minima = $this->qtd_minima;
 

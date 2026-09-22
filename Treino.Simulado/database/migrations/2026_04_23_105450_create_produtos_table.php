@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('nome', 80);
             $table->decimal('valor', 10,2);
+            $table->date('validade');
+            $table->string('cor');
+            $table->string('textura');
+            $table->string('peso');
             $table->integer('qtd_estoque');
             $table->integer('qtd_minima');
             $table->timestamps();

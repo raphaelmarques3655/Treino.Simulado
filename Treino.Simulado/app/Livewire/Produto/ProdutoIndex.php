@@ -20,7 +20,7 @@ class ProdutoIndex extends Component
 
     public function render()
     {
-        $produtos = Produto::where('nome', 'like', '%'.$this->search.'%')->get();
+        $produtos = Produto::all();
 
         return view('livewire.produto.produto-index', compact('produtos'));
     }

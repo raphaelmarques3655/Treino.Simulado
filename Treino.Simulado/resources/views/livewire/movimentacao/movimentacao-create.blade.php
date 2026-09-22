@@ -1,17 +1,24 @@
 <div>
-    <div class="container">
+    <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="mb-0">Gestão de Estoque</h2>
             <div class="d-flex gap-2">
                 <a class="btn btn-secondary" href="{{ route('movimentacao.index') }}">Movimentações</a>
+                
+                <!-- Botão Voltar adicionado no lugar do botão de Sair -->
+                <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
+                    ⬅️ Voltar
+                </button>
             </div>
         </div>
-        @if(@session('message'))
+        
+        @if(session('message'))
         <div class="alert alert-success">{{session('message')}}</div>
         @endif
         @if($alertaEstoqueBaixo)
         <div class="alert alert-warning">{{$alertaEstoqueBaixo}}</div>
         @endif
+        
         {{-- Formulário de Movimentações --}}
         <div class="card mb-4">
             <div class="card-header">
@@ -46,7 +53,7 @@
                         </div>
                         <div class="col-md-3">
                             <div class="mb-3">
-                                <label class="from-label">Quantidade</label>
+                                <label class="form-label">Quantidade</label>
                                 <input type="number" class="form-control" wire:model='quantidade_movimentada'>
                                 @error('quantidade_movimentada')
                                 <span class="text-danger">{{$message}}</span>
@@ -55,7 +62,7 @@
                         </div>
                         <div class="col-md-2">
                             <div class="mb-3">
-                                <label class="from-label">Data</label>
+                                <label class="form-label">Data</label>
                                 <input type="date" class="form-control" wire:model='data_movimentacao'>
                                 @error('data_movimentacao')
                                 <span class="text-danger">{{$message}}</span>
@@ -67,6 +74,7 @@
                 </form>
             </div>
         </div>
+        
         {{-- Lista de Produtos --}}
         <div class="card">
             <div class="card-header">
@@ -108,9 +116,10 @@
             </div>
         </div>
     </div>
+    
     <script>
-        LiveWire.on('redirect', (data) => {
-            windows.location.href = data.url;
+        Livewire.on('redirect', (data) => {
+            window.location.href = data.url;
         });
     </script>
 </div>

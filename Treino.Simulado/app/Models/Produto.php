@@ -12,8 +12,12 @@ class Produto extends Model
     protected $fillable = [
         'nome',
         'valor',
+        'cor',
+        'validade',
         'qtd_estoque',
-        'qtd_minima'
+        'qtd_minima',
+        'peso',
+        'textura',
     ];
 
     public function movimentacoes(): HasMany

@@ -1,4 +1,13 @@
 <div class="mt-5">
+    <!-- Cabeçalho com o Botão de Voltar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Histórico de Movimentações</h2>
+        <!-- Botão Voltar para a página anterior -->
+        <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
+            ⬅️ Voltar
+        </button>
+    </div>
+
     @if (session()->has('error'))
         <div class="alert alert-danger">
             {{ session('error') }}
@@ -15,8 +24,6 @@
         <input type="text" wire:model.live='search' placeholder="Pesquisar..." class="form-control">
     </div>
 
-
-
     <table class="table table-hover">
         <thead>
             <tr>
@@ -26,6 +33,7 @@
                 <th scope="col">Tipo</th>
                 <th scope="col">Quantidade Atual</th>
                 <th scope="col">Usuário</th>
+                <th scope="col">Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -38,7 +46,6 @@
                     <td> {{ $m->produto->qtd_estoque }}</td>
                     <td> {{ $m->user->name }}</td>
                     <td>
-
                         <button wire:click='delete({{ $m->id }})' class="btn btn-sm btn-danger">Excluir</button>
                     </td>
                 </tr>
